@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+
+/*
+ * Mundo visual "Módulos ndd": as cores e o canto arredondado vêm do símbolo da marca.
+ * Cada cor de marca tem um papel fixo na fila (nunca decorativo):
+ *   ciano   = pronto para tombar
+ *   violeta = bloqueado (exceção com motivo)
+ *   magenta = só manual (nddPay)
+ * As variantes "-ink" são as versões escuras usadas como TEXTO sobre branco (contraste AA);
+ * as "-tint" são fundos suaves de selo/linha.
+ */
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #1c1d21;
+  --color-ground: #f2f3f5;
+  --color-line: #dcdfe4;
+  --color-muted: #4b5260;
+  /* Linha/opção selecionada: neutro frio, nunca uma cor de situação. */
+  --color-select: #e9ebf1;
+
+  --color-ndd-cyan: #1ed6c8;
+  --color-ndd-cyan-ink: #0a7c74;
+  --color-ndd-cyan-tint: #e2f9f7;
+
+  --color-ndd-violet: #7b3fe4;
+  --color-ndd-violet-ink: #5b2bb8;
+  --color-ndd-violet-tint: #f0e9fd;
+
+  --color-ndd-magenta: #e0198c;
+  --color-ndd-magenta-fill: #c2107a;
+  --color-ndd-magenta-ink: #a50f68;
+  --color-ndd-magenta-tint: #fce8f3;
+
+  /* Raio único do sistema, tirado do canto dos módulos do símbolo. */
+  --radius-ndd: 8px;
+}
+
+@layer base {
+  :root {
+    /* Aliases mantidos para componentes que ainda leem estas variáveis. */
+    --surface-bg: var(--color-ground);
+    --surface-card: #ffffff;
+    --border-crisp: var(--color-line);
+    --text-primary: var(--color-ink);
+    --text-muted: var(--color-muted);
+  }
+
+  ::selection {
+    background-color: var(--color-ndd-cyan-tint);
+    color: var(--color-ink);
+  }
+
+  ::placeholder {
+    color: #636a78;
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ndd-violet);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-ink);
+  }
+
+  html {
+    scrollbar-color: #b9bec8 transparent;
+    /* Evita o "pulo" do layout quando um diálogo trava a rolagem da página. */
+    scrollbar-gutter: stable;
+    caret-color: var(--color-ndd-violet);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marca de situação: um módulo do símbolo ndd em miniatura. */
+.ndd-module {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Marca dos módulos de situação: proporção do símbolo ndd (canto ≈ 30% do lado). */
+.ndd-module--lg {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+/* Editor visual do e-mail ao cliente: fonte e espaçamento próximos do e-mail recebido. */
+.email-editor-content {
+  min-height: 360px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.email-editor-content > * + * {
+  margin-top: 0.75em;
+}
+
+.email-editor-content h2 {
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.email-editor-content h3 {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.email-editor-content ul,
+.email-editor-content ol {
+  padding-left: 1.5em;
+}
+
+.email-editor-content ul {
+  list-style: disc;
+}
+
+.email-editor-content ol {
+  list-style: decimal;
+}
+
+.email-editor-content blockquote {
+  margin-left: 1.5em;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.email-editor-content hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.email-editor-content a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: text;
+}
+
+/* Dado do cliente: etiqueta que se move e apaga inteira. */
+.email-editor-content .email-var {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-ndd-violet) 30%, transparent);
+  background: var(--color-ndd-violet-tint);
+  color: var(--color-ndd-violet-ink);
+  font-family: var(--font-sans, inherit);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.email-editor-content .email-var.ProseMirror-selectednode {
+  outline: 2px solid var(--color-ndd-violet);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

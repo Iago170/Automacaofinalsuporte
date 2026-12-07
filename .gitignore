@@ -1,0 +1,38 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Planilhas reais e dados operacionais locais (nunca versionar dados de clientes)
+planilhas/
+data/*.xlsx
+data/*.csv
+data/*.xls
+*.xlsx
+*.csv
+
+# Python
+backend/.venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.db
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+coverage/
+
+# Chaves privadas locais (ex: Salesforce JWT)
+*.pem
+*.key
+
+# Artefatos gerados e configuração local de ferramentas
+*.tsbuildinfo
+**/.impeccable/hook.cache.json
+.claude/settings.local.json

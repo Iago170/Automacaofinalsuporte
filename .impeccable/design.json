@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: Tombamento ndd",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Wordmark Ink", "canonical": "#0b0b0c", "tonalRamp": ["#0b0b0c", "#1c1d21", "#2c2e33", "#4b5260", "#8a919e", "#b6bcc6", "#dcdfe4", "#f2f3f5"] },
+      "ink-soft": { "role": "primary", "displayName": "Soft Ink", "canonical": "#1c1d21" },
+      "ndd-cyan": { "role": "secondary", "displayName": "Module Cyan (pronto)", "canonical": "#1ed6c8", "tonalRamp": ["#063f3b", "#0a7c74", "#0fa69b", "#1ed6c8", "#6fe6dd", "#a8f0ea", "#e2f9f7", "#f3fdfc"] },
+      "ndd-cyan-ink": { "role": "secondary", "displayName": "Cyan Ink (text)", "canonical": "#0a7c74" },
+      "ndd-cyan-tint": { "role": "secondary", "displayName": "Cyan Tint", "canonical": "#e2f9f7" },
+      "ndd-violet": { "role": "secondary", "displayName": "Module Violet (bloqueado, foco)", "canonical": "#7b3fe4", "tonalRamp": ["#2e1660", "#5b2bb8", "#6a35cf", "#7b3fe4", "#a47cee", "#c9b2f5", "#f0e9fd", "#f8f4fe"] },
+      "ndd-violet-ink": { "role": "secondary", "displayName": "Violet Ink (text)", "canonical": "#5b2bb8" },
+      "ndd-violet-tint": { "role": "secondary", "displayName": "Violet Tint", "canonical": "#f0e9fd" },
+      "ndd-magenta": { "role": "secondary", "displayName": "Module Magenta (só manual)", "canonical": "#e0198c", "tonalRamp": ["#520837", "#a50f68", "#c2107a", "#e0198c", "#ec6db6", "#f5aed6", "#fce8f3", "#fef5fa"] },
+      "ndd-magenta-fill": { "role": "secondary", "displayName": "Magenta Fill (active module, white text)", "canonical": "#c2107a" },
+      "ndd-magenta-ink": { "role": "secondary", "displayName": "Magenta Ink (text)", "canonical": "#a50f68" },
+      "ndd-magenta-tint": { "role": "secondary", "displayName": "Magenta Tint", "canonical": "#fce8f3" },
+      "danger": { "role": "tertiary", "displayName": "Danger Rose (Tailwind rose-700)", "canonical": "oklch(51.4% 0.222 16.935)" },
+      "error-text": { "role": "tertiary", "displayName": "Error Red (Tailwind red-900)", "canonical": "oklch(39.6% 0.141 25.723)" },
+      "warning-border": { "role": "tertiary", "displayName": "Warning Amber (Tailwind amber-300)", "canonical": "oklch(87.9% 0.169 91.605)" },
+      "env-test": { "role": "tertiary", "displayName": "Ambiente TESTE (amber-300)", "canonical": "oklch(87.9% 0.169 91.605)" },
+      "env-production": { "role": "tertiary", "displayName": "Ambiente PRODUÇÃO (rose-600)", "canonical": "oklch(58.6% 0.253 17.585)" },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#f2f3f5" },
+      "surface": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#dcdfe4" },
+      "muted": { "role": "neutral", "displayName": "Slate Muted", "canonical": "#4b5260" },
+      "select": { "role": "neutral", "displayName": "Neutral Selection", "canonical": "#e9ebf1" },
+      "mark-standby": { "role": "neutral", "displayName": "Stand-by Mark Grey", "canonical": "#8a919e" },
+      "mark-open": { "role": "neutral", "displayName": "Open-All Mark Grey", "canonical": "#b6bcc6" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Login brand panel heading only." },
+      "headline": { "displayName": "Headline", "purpose": "Page title on the queue." },
+      "count": { "displayName": "Module Count", "purpose": "Item count inside each status module; the largest number on the working screen." },
+      "title": { "displayName": "Title", "purpose": "Section card and login card headings." },
+      "body": { "displayName": "Body", "purpose": "Page intro lines (max 70ch), batch bar summary, login copy." },
+      "body-dense": { "displayName": "Body Dense", "purpose": "Table cells, inputs, hints, notices; the default working size." },
+      "label": { "displayName": "Label", "purpose": "Buttons, form labels, nav items, badges, module labels." },
+      "table-header": { "displayName": "Table Header", "purpose": "Uppercase tracked column headers, muted on ground." }
+    },
+    "shadows": [
+      { "name": "float-high", "value": "0 12px 40px -12px rgba(15,23,42,0.35)", "purpose": "Dialogs." },
+      { "name": "float", "value": "0 12px 32px -12px rgba(15,23,42,0.35)", "purpose": "Popovers (TMS filter)." },
+      { "name": "float-ink", "value": "0 12px 32px -12px rgba(11,11,12,0.35)", "purpose": "Floating batch bar." },
+      { "name": "float-low", "value": "0 8px 24px -10px rgba(15,23,42,0.3)", "purpose": "Toasts." }
+    ],
+    "motion": [
+      { "name": "state-fast", "value": "150ms ease (colors)", "purpose": "Buttons and rail items colour transitions." },
+      { "name": "module-state", "value": "200ms ease-out (background-color, border-color, color)", "purpose": "Status module idle/active changes." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All transitions and animations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink action with white label; the only way an action is promoted.",
+      "html": "<button class=\"ds-btn-primary\">Revisar e tombar 12</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 12px; font-weight: 600; line-height: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid #0b0b0c; background: #0b0b0c; color: #fff; cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-btn-primary:hover { background: #1c1d21; } .ds-btn-primary:focus-visible { outline: 2px solid #7b3fe4; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White with hairline; row actions, pagination, clear selection.",
+      "html": "<button class=\"ds-btn-secondary\">Limpar seleção</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 12px; font-weight: 600; line-height: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid #dcdfe4; background: #fff; color: #0b0b0c; cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-btn-secondary:hover { background: #f2f3f5; border-color: #c3c8d0; } .ds-btn-secondary:focus-visible { outline: 2px solid #7b3fe4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Rose fill for destructive actions; never a brand hue.",
+      "html": "<button class=\"ds-btn-danger\">Excluir</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 12px; font-weight: 600; line-height: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid oklch(51.4% 0.222 16.935); background: oklch(51.4% 0.222 16.935); color: #fff; cursor: pointer; transition: background-color 150ms; } .ds-btn-danger:hover { background: oklch(45.5% 0.188 13.697); } .ds-btn-danger:focus-visible { outline: 2px solid #7b3fe4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Hairline field; focus turns the border violet with a soft violet ring.",
+      "html": "<label class=\"ds-label\">E-mail corporativo<input class=\"ds-input\" placeholder=\"nome@ndd.com.br\"></label>",
+      "css": ".ds-label { display: block; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 12px; font-weight: 600; color: #0b0b0c; } .ds-input { display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400; font-size: 12px; padding: 8px 12px; border-radius: 8px; border: 1px solid #dcdfe4; background: #fff; color: #0b0b0c; caret-color: #7b3fe4; } .ds-input::placeholder { color: #636a78; } .ds-input:focus { outline: none; border-color: #7b3fe4; box-shadow: 0 0 0 2px rgba(123,63,228,0.25); }"
+    },
+    {
+      "name": "Status Module",
+      "kind": "custom",
+      "refersTo": "status-module-ready",
+      "description": "Signature: each queue situation is a module and the module is the filter. Brand hue only on the three state modules.",
+      "html": "<div class=\"ds-modules\" role=\"tablist\"><button class=\"ds-module ds-module--ready ds-module--active\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-module__label\"><span class=\"ds-mark\"></span>Prontos para tombar</span><span class=\"ds-module__count\">42</span></button><button class=\"ds-module ds-module--blocked\" role=\"tab\"><span class=\"ds-module__label\"><span class=\"ds-mark\"></span>Bloqueados</span><span class=\"ds-module__count\">7</span></button><button class=\"ds-module ds-module--manual\" role=\"tab\"><span class=\"ds-module__label\"><span class=\"ds-mark\"></span>Só manual (nddPay)</span><span class=\"ds-module__count\">3</span></button><button class=\"ds-module ds-module--standby\" role=\"tab\"><span class=\"ds-module__label\"><span class=\"ds-mark\"></span>Stand-by</span><span class=\"ds-module__count\">118</span></button></div>",
+      "css": ".ds-modules { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); } .ds-module { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 136px; padding: 12px 14px; border-radius: 8px; border: 1px solid #dcdfe4; background: #fff; color: #0b0b0c; text-align: left; cursor: pointer; transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out; } .ds-module__label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; } .ds-module__count { font-size: 28px; line-height: 1; font-weight: 800; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; } .ds-mark { display: inline-block; width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; } .ds-module:focus-visible { outline: 2px solid #7b3fe4; outline-offset: 2px; } .ds-module--ready { background: #e2f9f7; border-color: rgba(30,214,200,0.45); } .ds-module--ready .ds-mark { background: #1ed6c8; } .ds-module--ready:hover { border-color: #1ed6c8; } .ds-module--ready.ds-module--active { background: #1ed6c8; border-color: #1ed6c8; color: #0b0b0c; } .ds-module--blocked { background: #f0e9fd; border-color: rgba(123,63,228,0.35); } .ds-module--blocked .ds-mark { background: #7b3fe4; } .ds-module--blocked:hover { border-color: #7b3fe4; } .ds-module--manual { background: #fce8f3; border-color: rgba(224,25,140,0.35); } .ds-module--manual .ds-mark { background: #e0198c; } .ds-module--manual:hover { border-color: #e0198c; } .ds-module--standby .ds-mark { background: #8a919e; } .ds-module--standby:hover { border-color: #c3c8d0; } .ds-module--active .ds-mark { background: currentColor; opacity: 0.8; }"
+    },
+    {
+      "name": "Verdict Badge",
+      "kind": "chip",
+      "refersTo": "verdict-badge",
+      "description": "Row verdict: tint, -ink text and state border for the three brand states; neutrals and red for the rest.",
+      "html": "<span class=\"ds-badge ds-badge--ready\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/></svg>Pronto para tombar</span> <span class=\"ds-badge ds-badge--blocked\">Bloqueado</span> <span class=\"ds-badge ds-badge--dispatched\">Tombado</span> <span class=\"ds-badge ds-badge--error\">Erro</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 8px; border: 1px solid; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; } .ds-badge--ready { background: #e2f9f7; color: #0a7c74; border-color: #1ed6c8; } .ds-badge--blocked { background: #f0e9fd; color: #5b2bb8; border-color: #7b3fe4; } .ds-badge--dispatched { background: #0b0b0c; color: #fff; border-color: #0b0b0c; } .ds-badge--error { background: oklch(93.6% 0.032 17.717); color: oklch(39.6% 0.141 25.723); border-color: oklch(70.4% 0.191 22.216); }"
+    },
+    {
+      "name": "App Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Ink rail with white logo plate, three areas, and the always-visible environment block.",
+      "html": "<aside class=\"ds-rail\"><span class=\"ds-plate\">ndd</span><p class=\"ds-rail__title\">Tombamento</p><nav class=\"ds-rail__nav\"><a class=\"ds-rail__item ds-rail__item--active\" href=\"#\">Fila de Tombamento</a><a class=\"ds-rail__item\" href=\"#\">Auditoria &amp; Problemas</a><a class=\"ds-rail__item\" href=\"#\">Configurações &amp; Usuários</a></nav><div class=\"ds-env ds-env--test\"><strong>Teste</strong><span>Homologação: nada sai para clientes</span></div></aside>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 0; width: 232px; min-height: 420px; padding: 20px 16px; background: #0b0b0c; color: #fff; font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); } .ds-plate { display: inline-flex; align-items: center; justify-content: center; width: 148px; height: 52px; border-radius: 8px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: 22px; } .ds-rail__title { margin: 10px 4px 28px; font-size: 16px; font-weight: 700; letter-spacing: -0.025em; } .ds-rail__nav { display: flex; flex-direction: column; gap: 4px; } .ds-rail__item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #c9ccd3; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-rail__item:hover { background: #1c1d21; color: #fff; } .ds-rail__item:focus-visible { outline: 2px solid #1ed6c8; outline-offset: 2px; } .ds-rail__item--active, .ds-rail__item--active:hover { background: #fff; color: #0b0b0c; } .ds-env { margin-top: auto; display: flex; flex-direction: column; padding: 10px 12px; border-radius: 8px; font-size: 12px; } .ds-env strong { text-transform: uppercase; letter-spacing: 0.025em; } .ds-env--test { background: oklch(87.9% 0.169 91.605); color: #0b0b0c; } .ds-env--production { background: oklch(58.6% 0.253 17.585); color: #fff; }"
+    },
+    {
+      "name": "Batch Bar",
+      "kind": "custom",
+      "refersTo": "batch-bar",
+      "description": "Floating selection bar: cyan mark and count, amber exception chip, secondary clear and ink primary.",
+      "html": "<div class=\"ds-batch\" role=\"region\" aria-label=\"Lote selecionado\"><div class=\"ds-batch__info\"><strong><span class=\"ds-batch__mark\"></span>12 item(ns) no lote</strong><span class=\"ds-batch__chip\">2 exceção(ões): você informa o motivo na confirmação</span></div><div class=\"ds-batch__actions\"><button class=\"ds-batch__secondary\">Limpar seleção</button><button class=\"ds-batch__primary\">Revisar e tombar 12</button></div></div>",
+      "css": ".ds-batch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-radius: 8px; border: 1px solid #0b0b0c; background: #fff; box-shadow: 0 12px 32px -12px rgba(11,11,12,0.35); font-family: var(--font-sans, 'Archivo Variable', Archivo, system-ui, sans-serif); font-size: 14px; color: #0b0b0c; } .ds-batch__info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .ds-batch__info strong { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .ds-batch__mark { width: 10px; height: 10px; border-radius: 3px; background: #1ed6c8; } .ds-batch__chip { padding: 2px 8px; border-radius: 8px; border: 1px solid oklch(87.9% 0.169 91.605); background: oklch(98.7% 0.022 95.277); color: oklch(41.4% 0.112 45.904); font-size: 12px; font-weight: 600; } .ds-batch__actions { display: flex; gap: 8px; } .ds-batch__secondary, .ds-batch__primary { font: inherit; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: background-color 150ms; } .ds-batch__secondary { border: 1px solid #dcdfe4; background: #fff; color: #0b0b0c; } .ds-batch__secondary:hover { background: #f2f3f5; border-color: #c3c8d0; } .ds-batch__primary { padding: 8px 16px; border: 1px solid #0b0b0c; background: #0b0b0c; color: #fff; } .ds-batch__primary:hover { background: #1c1d21; } .ds-batch__secondary:focus-visible, .ds-batch__primary:focus-visible { outline: 2px solid #7b3fe4; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Módulos ndd",
+    "overview": "The four rounded modules of the ndd symbol became the tool's system. Every queue situation is a module, and the module is the filter itself: the operator sees which module is active and how many items each holds, before reading a single row. The world refuses the SaaS dashboard of decorative metric cards and generic blue; the only colour on screen is colour that means something.\n\nThe shell is a black-ink rail (232px) carrying the official ndd logo on a white plate, three areas, and the environment block pinned to its foot. The workspace is cool light grey; tables, panels and dialogs are white sheets with hairline borders and the symbol's single 8px corner. Density is operational: 12px type dominates, tables are full-bleed within their panel, and the page is built to sit beside an open spreadsheet on a desktop during working hours. On narrow screens the rail collapses to a top bar and table rows restack into a two-column grid.\n\nBrand colour is scarce on purpose. Cyan, violet and magenta carry three fixed queue states and nothing else; everything else is ink, white and a short neutral grey ladder. Errors stay rose/red, warnings stay amber, so a brand hue can never be mistaken for an alarm.",
+    "keyCharacteristics": [
+      "Black-ink rail, cool-grey ground, white sheets, one 8px radius.",
+      "Three brand hues bound to three queue states; all other states neutral.",
+      "Primary action is ink, never a brand colour.",
+      "Environment (TESTE amber / PRODUÇÃO rose) always visible in the rail.",
+      "Archivo as the single family, tabular figures everywhere, a short size ladder.",
+      "Flat surfaces; shadow only on things that float (dialogs, popovers, toasts, the batch bar)."
+    ],
+    "rules": [
+      { "name": "The State-Only Brand Rule", "body": "Cyan means ready, violet means blocked, magenta means manual-only. A brand hue appears only where it marks that state (module, mark, badge, state notice). It is never a button, never row selection, never decoration. The single sanctioned exception is violet as the focus indicator on light surfaces (cyan on the ink rail).", "section": "colors" },
+      { "name": "The Ink Action Rule", "body": "The primary action is ink with white text. No screen promotes an action with a brand hue.", "section": "colors" },
+      { "name": "The Alarm Stays Alarm Rule", "body": "Errors and destructive actions are rose/red; warnings and exceptions are amber. Neither role is ever handed to a brand colour, and no brand colour is ever used to signal danger.", "section": "colors" },
+      { "name": "The Solid Mark Rule", "body": "Neutral status marks are solid squares in distinct greys. Never hollow: a hollow rounded square reads as a checkbox in a list of selectable rows.", "section": "colors" },
+      { "name": "The Neutral Selection Rule", "body": "A selected row is tinted with the neutral select grey, never a state colour, so selection can never be confused with a row's situation.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Archivo is the only family. Hierarchy comes from weight and the short ladder above, not from a second face.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Numbers are tabular everywhere (set on body). Counts and identifiers must line up.", "section": "typography" },
+      { "name": "The Only-Floaters-Cast Rule", "body": "Cards, tables, modules and the rail never carry a shadow. If it does not float over content, it is flat.", "section": "elevation" },
+      { "name": "The One Radius Rule", "body": "Every container, button, input, badge, module, environment block and logo plate uses the single 8px corner taken from the ndd symbol's modules. The only smaller corners are the module marks themselves (10px square at 3px, 14px square at 4px), which keep the symbol's proportion of corner to side (about 30%).", "section": "shapes" }
+    ],
+    "dos": [
+      "Do bind cyan, violet and magenta to ready, blocked and manual-only, and only to those.",
+      "Do make the primary action ink with white text, hover soft ink.",
+      "Do keep errors rose/red and warnings amber.",
+      "Do keep the environment block (TESTE amber, PRODUÇÃO rose) visible in the rail at every breakpoint.",
+      "Do use the single 8px corner on every container, control and badge; marks keep the symbol's 30% corner ratio.",
+      "Do give neutral status marks solid, distinct greys.",
+      "Do tint selected rows with the neutral select grey.",
+      "Do use Archivo for everything, with tabular figures.",
+      "Do keep surfaces flat; shadow only dialogs, popovers, toasts and the batch bar.",
+      "Do use the official logo file on a white plate; replace it only with a higher-resolution official file."
+    ],
+    "donts": [
+      "Don't put a brand colour on a button, on row selection, or on decoration.",
+      "Don't use a brand colour for error or warning, or rose/amber for a queue state.",
+      "Don't draw neutral marks hollow; a hollow square reads as a checkbox.",
+      "Don't introduce a second radius or a second font family.",
+      "Don't redraw, trace or vectorise the ndd logo, or place it without its white plate.",
+      "Don't add decorative metric cards or generic blue; the status modules are the only counts on the queue.",
+      "Don't add shadows to cards, tables, modules or the rail."
+    ]
+  }
+}

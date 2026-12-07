@@ -1,0 +1,99 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tombamento_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tombamento_suporte
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      # Sem default: uma senha padrão conhecida + porta publicada = superusuário aberto na rede.
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Defina POSTGRES_ADMIN_PASSWORD no .env}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Defina POSTGRES_APP_PASSWORD no .env}
+    ports:
+      # Apenas loopback do host, só para clientes SQL locais (pgAdmin/DBeaver): backend e
+      # migrate acessam pela rede interna. Padrão 5433 para não colidir com Postgres nativo.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-app-role.sh:/docker-entrypoint-initdb.d/01-init-app-role.sh:ro
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_ADMIN_USER:-postgres} -d tombamento_suporte"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # DDL (alembic) roda isolado com o superusuário e termina; o backend nunca recebe essa credencial.
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: tombamento_backend:local
+    container_name: tombamento_migrate
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_ADMIN_USER:-postgres}:${POSTGRES_ADMIN_PASSWORD:?Defina POSTGRES_ADMIN_PASSWORD no .env}@postgres:5432/tombamento_suporte
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+    networks:
+      - internal
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: tombamento_backend:local
+    container_name: tombamento_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Role sem superusuário: apenas SELECT/INSERT/UPDATE/DELETE (ver init-app-role.sh).
+      DATABASE_URL: postgresql+psycopg://tombamento_app:${POSTGRES_APP_PASSWORD:?Defina POSTGRES_APP_PASSWORD no .env}@postgres:5432/tombamento_suporte
+      # O env_file injeta todo o .env; zera as credenciais administrativas no processo da API.
+      POSTGRES_ADMIN_PASSWORD: ""
+      POSTGRES_APP_PASSWORD: ""
+      # Uvicorn só aceita X-Forwarded-For vindo do nginx do frontend (IP fixo abaixo).
+      FORWARDED_ALLOW_IPS: ${FRONTEND_PROXY_IP:-172.30.0.10}
+    ports:
+      # Só loopback (docs/debug local). Usuários chegam pelo nginx do frontend, que aplica
+      # limite de corpo (1 MB) e cabeçalhos de segurança; publicar em 0.0.0.0 pulava ambos.
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./planilhas:/app/planilhas:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    networks:
+      - internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tombamento_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      internal:
+        # IP fixo para ser o único proxy confiável em FORWARDED_ALLOW_IPS do backend.
+        ipv4_address: ${FRONTEND_PROXY_IP:-172.30.0.10}
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: ${COMPOSE_INTERNAL_SUBNET:-172.30.0.0/24}
+
+volumes:
+  postgres_data:
