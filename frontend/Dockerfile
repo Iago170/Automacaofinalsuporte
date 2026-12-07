@@ -1,7 +1,8 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
-COPY package.json ./
-RUN npm install
+# npm ci instala exatamente o package-lock.json (npm install poderia trazer versões novas).
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
 RUN npm run build
 
