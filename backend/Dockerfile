@@ -9,11 +9,13 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq5 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml alembic.ini ./
+COPY pyproject.toml requirements.lock alembic.ini ./
 COPY alembic ./alembic
 COPY app ./app
 
-RUN pip install --no-cache-dir ".[dev]" psycopg[binary]
+# Versões exatas do requirements.lock; ferramentas de teste (extra "dev") ficam fora da imagem.
+RUN pip install --no-cache-dir -r requirements.lock \
+    && pip install --no-cache-dir --no-deps .
 
 EXPOSE 8000
 
