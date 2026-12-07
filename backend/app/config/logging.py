@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping, MutableMapping
 from typing import Any
 
 import structlog
@@ -20,7 +21,7 @@ _SENSITIVE_KEYWORDS = (
 )
 
 
-def _redact_mapping(data: dict[str, Any]) -> dict[str, Any]:
+def _redact_mapping(data: Mapping[str, Any]) -> dict[str, Any]:
     sanitized: dict[str, Any] = {}
     for key, value in data.items():
         lower_key = key.lower()
@@ -34,8 +35,8 @@ def _redact_mapping(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def redact_sensitive_processor(
-    _logger: Any, _method_name: str, event_dict: dict[str, Any]
-) -> dict[str, Any]:
+    _logger: Any, _method_name: str, event_dict: MutableMapping[str, Any]
+) -> Mapping[str, Any]:
     """Processador structlog que mascara chaves sensíveis antes de gravar o log."""
     return _redact_mapping(event_dict)
 

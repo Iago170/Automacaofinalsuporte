@@ -68,7 +68,8 @@ def _detect_writeback_columns(sheet: Any) -> tuple[int, dict[str, int]]:
     raise DomainError("Cabeçalho para write-back não localizado na aba de implantação.")
 
 
-RowKey = tuple[str, str, str]
+# CNPJ é None em linha sem CNPJ: a linha fica no índice, mas nunca casa com um envio.
+RowKey = tuple[str | None, str, str]
 
 
 def _index_rows_by_key(sheet: Any, header_row: int, cols: dict[str, int]) -> dict[RowKey, list[int]]:

@@ -357,4 +357,4 @@ class TmsRegistryModel(Base):
     )
 
 
-register_email_template_guard(SystemSettingsModel.__table__)
+register_email_template_guard(Base.metadata.tables[SystemSettingsModel.__tablename__])

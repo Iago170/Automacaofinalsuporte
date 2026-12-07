@@ -8,7 +8,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.domain.enums import OperationalStatus
+from app.domain.enums import OperationalStatus, TmsIntegrationMode
 from app.domain.schemas import TmsCreateOrUpdate, TmsRegistryRead
 from app.repositories import (
     audit_repository,
@@ -38,7 +38,7 @@ def list_tms_with_stats(session: Session) -> list[TmsRegistryRead]:
             TmsRegistryRead(
                 id=entry.id,
                 name=entry.name,
-                integration_mode=entry.integration_mode,
+                integration_mode=TmsIntegrationMode(entry.integration_mode),
                 exclude_from_handoff=entry.exclude_from_handoff,
                 external_id=entry.external_id,
                 active=entry.active,
