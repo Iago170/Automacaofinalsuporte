@@ -39,4 +39,3 @@ coverage/
 # Arquivos de ferramentas (assistentes de IA e ferramenta de design): ficam só na máquina local
 .agent/
 .impeccable/
-**/.impeccable/
